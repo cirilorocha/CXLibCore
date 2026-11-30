@@ -1,5 +1,5 @@
 //-------------------------------------------------------------------------------------------------
-/*/{Protheus.doc} CXInclude2.ch  v1.36 (12/11/2026)
+/*/{Protheus.doc} CXInclude2.ch  v1.37 (30/11/2026)
 @description	Conjunto de comanandos básicos para auxiliar no desenvolvimento de fontes
 @autor			Cirilo Rocha
 @since			07/01/2026
@@ -327,10 +327,10 @@
 
 //-- Pseudo-Funções para salvar áreas
 #xTranslate _CXGetAreas(<aTabelas>) => ;
-	\( __aAreas := {}	,;
-	aEval(<aTabelas>,{|x| aAdd(__aAreas,(x)->(FwGetArea())) })	,;	//-- Salva áreas
-	Iif(Empty(Alias()),,aAdd(__aAreas,FwGetArea()))				,;	//-- Salva área atual se está aberta
-	__aAreas \)
+	\( Iif( ValType(aAreas) == "U", aAreas := {}, )	,;
+	aEval(<aTabelas>,{|x| aAdd(aAreas,(x)->(FwGetArea())) })	,;	//-- Salva áreas
+	Iif(Empty(Alias()),,aAdd(aAreas,FwGetArea()))				,;	//-- Salva área atual se está aberta
+	aAreas \)
 
 
 //-- Pseudo-Função para restauração de áreas
