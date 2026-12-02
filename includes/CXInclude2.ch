@@ -354,7 +354,7 @@
 
 //-- Pseudo-Função para clonar um objeto Json
 #xTranslate _CXCloneJson(<jOrig>) => ;
-	IIf\( ValType( <jOrig> ) == 'J' , <jOrig>:_CXCloneJson() , <jOrig> \)
+	IIf\( ValType( <jOrig> ) == 'J' , (__jRet := JsonObject():new() , __jRet:fromJson( <jOrig>:toJson() ) , __jRet) , <jOrig> \)
 
 
 
