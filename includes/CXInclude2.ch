@@ -1,5 +1,5 @@
 //-------------------------------------------------------------------------------------------------
-/*/{Protheus.doc} CXInclude2.ch  v1.37 (01/12/2026)
+/*/{Protheus.doc} CXInclude2.ch  v1.38 (02/12/2026)
 @description	Conjunto de comanandos básicos para auxiliar no desenvolvimento de fontes
 @autor			Cirilo Rocha
 @since			07/01/2026
@@ -349,8 +349,8 @@
 		cFilAnt	:= FWCodFil()	;;	//-- Tratamento de erro
 	EndIf
 
-//-- Pseudo-Método para clonar um objeto Json
-#xTranslate <jOrig>:_CXCloneJson() => (__jRet := JsonObject():new() , __jRet:fromJson( <jOrig>:toJson() ) , __jRet)
+//-- Pseudo-Método para clonar um objeto Json (DEU ERRO EM ALGUNS CENÁRIOS ELE NÃO ENTENDE)
+//#xTranslate <jOrig>:_CXCloneJson() => (__jRet := JsonObject():new() , __jRet:fromJson( <jOrig>:toJson() ) , __jRet)
 
 //-- Pseudo-Função para clonar um objeto Json
 #xTranslate _CXCloneJson(<jOrig>) => ;
